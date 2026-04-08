@@ -12,6 +12,9 @@ Outil pédagogique interactif pour visualiser des algorithmes et structures de d
 - Stack — La Pile (LIFO)
 - Queue — La File (FIFO)
 
+**Recherche textuelle**
+- Boyer-Moore — Recherche de Motif
+
 ## Fonctionnalités
 
 **Visualiseurs pas-à-pas** (BFS, DFS)

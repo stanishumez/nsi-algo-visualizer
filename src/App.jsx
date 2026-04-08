@@ -5,6 +5,7 @@ import BFS from "./pages/BFS.jsx";
 import DFS from "./pages/DFS.jsx";
 import Stack from "./pages/Stack.jsx";
 import Queue from "./pages/Queue.jsx";
+import BoyerMoore from "./pages/BoyerMoore.jsx";
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="dfs" element={<DFS />} />
         <Route path="stack" element={<Stack />} />
         <Route path="queue" element={<Queue />} />
+        <Route path="boyer-moore" element={<BoyerMoore />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

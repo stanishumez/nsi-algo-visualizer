@@ -36,6 +36,15 @@ export const ALGORITHMS = [
     available: true,
   },
   {
+    id: "boyer-moore",
+    label: "Recherche de Motif",
+    sublabel: "Boyer-Moore",
+    path: "/boyer-moore",
+    description: "Recherche d'un motif dans un texte en exploitant la table des mauvais caractères pour sauter des positions.",
+    category: "Recherche textuelle",
+    available: true,
+  },
+  {
     id: "dijkstra",
     label: "Plus Court Chemin",
     sublabel: "Dijkstra",
