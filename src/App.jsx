@@ -3,6 +3,8 @@ import Layout from "./Layout.jsx";
 import Home from "./pages/Home.jsx";
 import BFS from "./pages/BFS.jsx";
 import DFS from "./pages/DFS.jsx";
+import Stack from "./pages/Stack.jsx";
+import Queue from "./pages/Queue.jsx";
 
 export default function App() {
   return (
@@ -11,6 +13,8 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="bfs" element={<BFS />} />
         <Route path="dfs" element={<DFS />} />
+        <Route path="stack" element={<Stack />} />
+        <Route path="queue" element={<Queue />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
