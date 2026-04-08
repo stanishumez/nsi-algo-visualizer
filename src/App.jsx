@@ -6,6 +6,7 @@ import DFS from "./pages/DFS.jsx";
 import Stack from "./pages/Stack.jsx";
 import Queue from "./pages/Queue.jsx";
 import BoyerMoore from "./pages/BoyerMoore.jsx";
+import OccurrenceSearch from "./pages/OccurrenceSearch.jsx";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="stack" element={<Stack />} />
         <Route path="queue" element={<Queue />} />
         <Route path="boyer-moore" element={<BoyerMoore />} />
+        <Route path="occurrence-search" element={<OccurrenceSearch />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

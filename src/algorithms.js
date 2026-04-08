@@ -36,6 +36,15 @@ export const ALGORITHMS = [
     available: true,
   },
   {
+    id: "occurrence-search",
+    label: "Recherche d'Occurrence",
+    sublabel: "Parcours séquentiel",
+    path: "/occurrence-search",
+    description: "Parcours d'un tableau de gauche à droite pour compter le nombre d'occurrences d'une valeur.",
+    category: "Parcours séquentiel d'un tableau",
+    available: true,
+  },
+  {
     id: "boyer-moore",
     label: "Recherche de Motif",
     sublabel: "Boyer-Moore",
