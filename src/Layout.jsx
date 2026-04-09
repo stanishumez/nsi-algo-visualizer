@@ -1,12 +1,36 @@
 import { useState, useEffect } from "react";
-import { Outlet, NavLink, Link } from "react-router-dom";
+import { Outlet, NavLink, Link, useLocation } from "react-router-dom";
 import { ALGORITHMS } from "./algorithms.js";
 import { THEMES } from "./themes.js";
+
+const CATEGORY_SHORT = {
+  "Parcours de graphes":              "Graphes",
+  "Structures de données":            "Structures",
+  "Parcours séquentiel d'un tableau": "Tableaux",
+  "Recherche textuelle":              "Recherche",
+};
+
+function groupByCategory(algorithms) {
+  const map = new Map();
+  for (const algo of algorithms) {
+    if (!map.has(algo.category)) map.set(algo.category, []);
+    map.get(algo.category).push(algo);
+  }
+  return map;
+}
+
+const CATEGORIES = groupByCategory(ALGORITHMS);
 
 export default function Layout() {
   const [dark, setDark] = useState(
     () => window.matchMedia("(prefers-color-scheme: dark)").matches
   );
+  const [openCat,    setOpenCat]    = useState(null);
+  const [hoveredId,  setHoveredId]  = useState(null);
+  const [isMobile,   setIsMobile]   = useState(() => window.innerWidth < 768);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const location = useLocation();
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
@@ -15,7 +39,19 @@ export default function Layout() {
     return () => mq.removeEventListener("change", handler);
   }, []);
 
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  // Ferme le menu mobile à chaque changement de page
+  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
+
   const T = dark ? THEMES.dark : THEMES.light;
+
+  const isCatActive = (algos) =>
+    algos.some(a => a.available && location.pathname === a.path);
 
   return (
     <div style={{ minHeight: "100vh", background: T.pageBg, color: T.textPrimary, fontFamily: "'Courier New', monospace" }}>
@@ -27,51 +63,227 @@ export default function Layout() {
         height: 52,
         position: "sticky",
         top: 0,
-        zIndex: 10,
+        zIndex: 100,
       }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 clamp(12px, 4%, 48px)", height: "100%", display: "flex", alignItems: "center", gap: 32 }}>
-        {/* Logo / marque */}
-        <Link to="/" style={{ fontSize: 13, fontWeight: 700, color: T.accent, textDecoration: "none", letterSpacing: 1, flexShrink: 0 }}>
-          NSI · Algo
-        </Link>
+        <div style={{
+          maxWidth: 1100, margin: "0 auto",
+          padding: "0 clamp(12px, 4%, 48px)",
+          height: "100%",
+          display: "flex", alignItems: "center", gap: 8,
+        }}>
 
-        {/* Liens algorithmes */}
-        <div style={{ display: "flex", gap: 4, overflowX: "auto" }}>
-          {ALGORITHMS.map(algo => (
-            <NavLink
-              key={algo.id}
-              to={algo.available ? algo.path : "#"}
-              onClick={e => !algo.available && e.preventDefault()}
-              style={({ isActive }) => ({
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-                padding: "5px 12px",
+          {/* Logo */}
+          <Link to="/" style={{ fontSize: 13, fontWeight: 700, color: T.accent, textDecoration: "none", letterSpacing: 1, flexShrink: 0, marginRight: 16 }}>
+            NSI · Algo
+          </Link>
+
+          {isMobile ? (
+            /* ── Hamburger ── */
+            <button
+              onClick={() => setMobileOpen(o => !o)}
+              aria-label="Menu"
+              style={{
+                marginLeft: "auto",
+                background: "transparent",
+                border: `1px solid ${T.cardBorder}`,
                 borderRadius: 6,
-                fontSize: 13,
-                fontWeight: 600,
-                textDecoration: "none",
-                whiteSpace: "nowrap",
-                color: !algo.available
-                  ? T.textSecondary
-                  : isActive ? T.accent : T.textPrimary,
-                background: isActive ? `${T.accent}1a` : "transparent",
-                cursor: algo.available ? "pointer" : "default",
-                opacity: algo.available ? 1 : 0.55,
-                transition: "background 0.2s, color 0.2s",
-              })}
+                color: T.textPrimary,
+                padding: "5px 10px",
+                fontSize: 16,
+                cursor: "pointer",
+                lineHeight: 1,
+              }}
             >
-              <span>{algo.sublabel}</span>
-              {!algo.available && (
-                <span style={{ fontSize: 9, color: T.textSecondary, border: `1px solid ${T.cardBorder}`, borderRadius: 3, padding: "1px 4px", lineHeight: 1.4 }}>
-                  bientôt
-                </span>
-              )}
-            </NavLink>
-          ))}
-        </div>
+              {mobileOpen ? "✕" : "☰"}
+            </button>
+          ) : (
+            /* ── Dropdowns par catégorie ── */
+            <div style={{ display: "flex", gap: 2 }}>
+              {[...CATEGORIES.entries()].map(([cat, algos]) => {
+                const isActive = isCatActive(algos);
+                const isOpen   = openCat === cat;
+                return (
+                  <div
+                    key={cat}
+                    style={{ position: "relative" }}
+                    onMouseEnter={() => setOpenCat(cat)}
+                    onMouseLeave={() => setOpenCat(null)}
+                  >
+                    {/* Déclencheur */}
+                    <button style={{
+                      display: "flex", alignItems: "center", gap: 5,
+                      padding: "5px 11px",
+                      borderRadius: 6,
+                      fontSize: 12,
+                      fontWeight: 700,
+                      fontFamily: "'Courier New', monospace",
+                      letterSpacing: 0.3,
+                      whiteSpace: "nowrap",
+                      cursor: "pointer",
+                      border: "none",
+                      background: isActive ? `${T.accent}1a` : isOpen ? T.progressBg : "transparent",
+                      color: isActive ? T.accent : T.textPrimary,
+                      transition: "background 0.15s, color 0.15s",
+                    }}>
+                      {CATEGORY_SHORT[cat] ?? cat}
+                      <span style={{
+                        fontSize: 9,
+                        opacity: 0.7,
+                        transform: isOpen ? "rotate(180deg)" : "none",
+                        transition: "transform 0.2s",
+                        display: "inline-block",
+                      }}>▾</span>
+                    </button>
+
+                    {/* Panneau déroulant */}
+                    {isOpen && (
+                      <div style={{
+                        position: "absolute",
+                        top: "100%",
+                        left: 0,
+                        zIndex: 200,
+                        paddingTop: 6,
+                        minWidth: 240,
+                      }}>
+                        <div style={{
+                          background: T.cardBg,
+                          border: `1px solid ${T.cardBorder}`,
+                          borderRadius: 10,
+                          boxShadow: dark
+                            ? "0 8px 32px rgba(0,0,0,0.5)"
+                            : "0 8px 24px rgba(0,0,0,0.12)",
+                          overflow: "hidden",
+                        }}>
+                          {/* En-tête catégorie */}
+                          <div style={{
+                            padding: "10px 14px 8px",
+                            fontSize: 9,
+                            letterSpacing: 3,
+                            textTransform: "uppercase",
+                            color: T.textSecondary,
+                            borderBottom: `1px solid ${T.cardBorder}`,
+                          }}>
+                            {cat}
+                          </div>
+
+                          {/* Liens */}
+                          {algos.map(algo => {
+                            const isHov = hoveredId === algo.id;
+                            return (
+                              <NavLink
+                                key={algo.id}
+                                to={algo.available ? algo.path : "#"}
+                                onClick={e => !algo.available && e.preventDefault()}
+                                onMouseEnter={() => setHoveredId(algo.id)}
+                                onMouseLeave={() => setHoveredId(null)}
+                                style={({ isActive }) => ({
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "space-between",
+                                  gap: 10,
+                                  padding: "9px 14px",
+                                  textDecoration: "none",
+                                  cursor: algo.available ? "pointer" : "default",
+                                  opacity: algo.available ? 1 : 0.5,
+                                  background: isActive
+                                    ? `${T.accent}18`
+                                    : isHov && algo.available
+                                      ? T.progressBg
+                                      : "transparent",
+                                  borderLeft: `3px solid ${isActive ? T.accent : "transparent"}`,
+                                  transition: "background 0.15s",
+                                })}
+                              >
+                                <span style={{ display: "flex", flexDirection: "column", gap: 1 }}>
+                                  <span style={{ fontSize: 13, fontWeight: 700, color: T.textPrimary, fontFamily: "'Courier New', monospace" }}>
+                                    {algo.sublabel}
+                                  </span>
+                                  <span style={{ fontSize: 11, color: T.textSecondary, fontFamily: "sans-serif" }}>
+                                    {algo.label}
+                                  </span>
+                                </span>
+                                {!algo.available && (
+                                  <span style={{ fontSize: 9, color: T.textSecondary, border: `1px solid ${T.cardBorder}`, borderRadius: 3, padding: "1px 5px", flexShrink: 0 }}>
+                                    bientôt
+                                  </span>
+                                )}
+                              </NavLink>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </nav>
+
+      {/* Panneau mobile */}
+      {isMobile && mobileOpen && (
+        <div style={{
+          position: "fixed",
+          top: 52, left: 0, right: 0,
+          zIndex: 99,
+          background: T.cardBg,
+          borderBottom: `1px solid ${T.cardBorder}`,
+          boxShadow: dark ? "0 8px 32px rgba(0,0,0,0.5)" : "0 8px 24px rgba(0,0,0,0.12)",
+          maxHeight: "calc(100vh - 52px)",
+          overflowY: "auto",
+        }}>
+          {[...CATEGORIES.entries()].map(([cat, algos]) => (
+            <div key={cat}>
+              {/* En-tête catégorie */}
+              <div style={{
+                padding: "12px 20px 6px",
+                fontSize: 9,
+                letterSpacing: 3,
+                textTransform: "uppercase",
+                color: T.textSecondary,
+                borderBottom: `1px solid ${T.cardBorder}`,
+              }}>
+                {cat}
+              </div>
+
+              {/* Liens */}
+              {algos.map(algo => (
+                <NavLink
+                  key={algo.id}
+                  to={algo.available ? algo.path : "#"}
+                  onClick={e => !algo.available && e.preventDefault()}
+                  style={({ isActive }) => ({
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "11px 20px",
+                    textDecoration: "none",
+                    cursor: algo.available ? "pointer" : "default",
+                    opacity: algo.available ? 1 : 0.5,
+                    background: isActive ? `${T.accent}18` : "transparent",
+                    borderLeft: `3px solid ${isActive ? T.accent : "transparent"}`,
+                  })}
+                >
+                  <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                    <span style={{ fontSize: 14, fontWeight: 700, color: T.textPrimary, fontFamily: "'Courier New', monospace" }}>
+                      {algo.sublabel}
+                    </span>
+                    <span style={{ fontSize: 12, color: T.textSecondary, fontFamily: "sans-serif" }}>
+                      {algo.label}
+                    </span>
+                  </span>
+                  {!algo.available && (
+                    <span style={{ fontSize: 9, color: T.textSecondary, border: `1px solid ${T.cardBorder}`, borderRadius: 3, padding: "1px 5px" }}>
+                      bientôt
+                    </span>
+                  )}
+                </NavLink>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Contenu de la page */}
       <Outlet context={{ T, dark }} />
