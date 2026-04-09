@@ -54,6 +54,15 @@ export const ALGORITHMS = [
     available: true,
   },
   {
+    id: "moyenne",
+    label: "Calcul de la Moyenne",
+    sublabel: "Moyenne",
+    path: "/moyenne",
+    description: "Parcours séquentiel d'un tableau pour calculer la somme des éléments et en déduire la moyenne.",
+    category: "Parcours séquentiel d'un tableau",
+    available: true,
+  },
+  {
     id: "boyer-moore",
     label: "Recherche de Motif",
     sublabel: "Boyer-Moore",
