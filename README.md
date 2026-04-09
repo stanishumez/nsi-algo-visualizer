@@ -14,6 +14,7 @@ Outil pédagogique interactif pour visualiser des algorithmes et structures de d
 
 **Parcours séquentiel d'un tableau**
 - Recherche d'Occurrence — Parcours séquentiel
+- Recherche d'un Extremum — Maximum / Minimum
 
 **Recherche textuelle**
 - Boyer-Moore — Recherche de Motif

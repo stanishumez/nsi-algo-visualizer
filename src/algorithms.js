@@ -36,6 +36,15 @@ export const ALGORITHMS = [
     available: true,
   },
   {
+    id: "extremum-search",
+    label: "Recherche d'un Extremum",
+    sublabel: "Maximum / Minimum",
+    path: "/extremum-search",
+    description: "Parcours séquentiel d'un tableau pour en trouver la valeur maximale ou minimale.",
+    category: "Parcours séquentiel d'un tableau",
+    available: true,
+  },
+  {
     id: "occurrence-search",
     label: "Recherche d'Occurrence",
     sublabel: "Parcours séquentiel",
