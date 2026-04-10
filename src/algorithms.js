@@ -72,6 +72,15 @@ export const ALGORITHMS = [
     available: true,
   },
   {
+    id: "hauteur-arbre",
+    label: "Hauteur d'un Arbre",
+    sublabel: "Hauteur",
+    path: "/hauteur-arbre",
+    description: "Calcul récursif de la hauteur d'un arbre binaire en explorant chaque sous-arbre.",
+    category: "Arbres, arbres binaires et ABR",
+    available: true,
+  },
+  {
     id: "dijkstra",
     label: "Plus Court Chemin",
     sublabel: "Dijkstra",

@@ -9,6 +9,7 @@ import BoyerMoore from "./pages/BoyerMoore.jsx";
 import OccurrenceSearch from "./pages/OccurrenceSearch.jsx";
 import ExtremumSearch from "./pages/ExtremumSearch.jsx";
 import Moyenne from "./pages/Moyenne.jsx";
+import HauteurArbre from "./pages/HauteurArbre.jsx";
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="occurrence-search" element={<OccurrenceSearch />} />
         <Route path="extremum-search" element={<ExtremumSearch />} />
         <Route path="moyenne" element={<Moyenne />} />
+        <Route path="hauteur-arbre" element={<HauteurArbre />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
