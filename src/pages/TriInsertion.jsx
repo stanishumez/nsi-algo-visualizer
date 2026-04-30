@@ -211,6 +211,28 @@ export default function TriInsertion() {
           </div>
         </div>
 
+        {/* Complexité */}
+        <div style={{ background: T.cardBg, border: `1px solid ${T.cardBorder}`, borderRadius: 10, padding: "14px 18px", marginBottom: 20 }}>
+          <div style={{ fontSize: 10, color: T.textSecondary, letterSpacing: 3, textTransform: "uppercase", marginBottom: 10 }}>Complexité</div>
+          <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
+            {[
+              { cas: "Meilleur cas",  valeur: "O(n)",  detail: "Tableau déjà trié — la clé est toujours à sa place", color: "#22c55e" },
+              { cas: "Cas moyen",     valeur: "O(n²)", detail: "Ordre aléatoire", color: "#f59e0b" },
+              { cas: "Pire cas",      valeur: "O(n²)", detail: "Tableau trié en ordre inverse — décalages maximaux", color: "#ef4444" },
+              { cas: "En mémoire",    valeur: "O(1)",  detail: "Tri en place — aucun tableau auxiliaire", color: "#60a5fa" },
+            ].map(({ cas, valeur, detail, color }) => (
+              <div key={cas} style={{ flex: "1 1 140px" }}>
+                <div style={{ fontSize: 10, color: T.textSecondary, marginBottom: 2 }}>{cas}</div>
+                <div style={{ fontSize: 20, fontWeight: 700, fontFamily: "monospace", color }}>{valeur}</div>
+                <div style={{ fontSize: 11, color: T.textSecondary, marginTop: 2 }}>{detail}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{ marginTop: 12, padding: "10px 12px", background: T.pageBg, borderRadius: 7, fontSize: 12, color: T.textBody, lineHeight: 1.6 }}>
+            <strong style={{ color: T.textPrimary }}>Particularité :</strong> le tri par insertion est <strong style={{ color: T.textPrimary }}>adaptatif</strong> — si le tableau est presque trié, il est très rapide (O(n)). C'est pourquoi il est utilisé en pratique pour les petits tableaux ou comme étape finale dans des algorithmes hybrides (comme Timsort, utilisé par Python).
+          </div>
+        </div>
+
         {/* Inputs */}
         <div style={{ background: T.cardBg, border: `1px solid ${T.cardBorder}`, borderRadius: 10, padding: "14px 18px", marginBottom: 20 }}>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-end" }}>

@@ -68,7 +68,16 @@ export const ALGORITHMS = [
     sublabel: "Tri Insertion",
     path: "/tri-insertion",
     description: "Trier un tableau en insérant chaque élément à sa bonne place dans la partie déjà triée, comme des cartes dans la main.",
-    category: "Parcours séquentiel d'un tableau",
+    category: "Tris",
+    available: true,
+  },
+  {
+    id: "tri-selection",
+    label: "Tri par Sélection",
+    sublabel: "Tri Sélection",
+    path: "/tri-selection",
+    description: "À chaque passage, sélectionner le minimum de la partie non triée et le placer à sa position définitive.",
+    category: "Tris",
     available: true,
   },
   {

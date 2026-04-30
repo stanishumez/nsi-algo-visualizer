@@ -7,6 +7,7 @@ const CATEGORY_SHORT = {
   "Parcours de graphes":              "Graphes",
   "Structures de données":            "Structures",
   "Parcours séquentiel d'un tableau": "Tableaux",
+  "Tris":                             "Tris",
   "Arbres, arbres binaires et ABR":   "Arbres",
   "Recherche textuelle":              "Recherche",
 };
