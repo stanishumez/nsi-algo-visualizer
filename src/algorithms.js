@@ -63,6 +63,15 @@ export const ALGORITHMS = [
     available: true,
   },
   {
+    id: "tri-insertion",
+    label: "Tri par Insertion",
+    sublabel: "Tri Insertion",
+    path: "/tri-insertion",
+    description: "Trier un tableau en insérant chaque élément à sa bonne place dans la partie déjà triée, comme des cartes dans la main.",
+    category: "Parcours séquentiel d'un tableau",
+    available: true,
+  },
+  {
     id: "boyer-moore",
     label: "Recherche de Motif",
     sublabel: "Boyer-Moore",

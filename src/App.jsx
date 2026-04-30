@@ -10,6 +10,7 @@ import OccurrenceSearch from "./pages/OccurrenceSearch.jsx";
 import ExtremumSearch from "./pages/ExtremumSearch.jsx";
 import Moyenne from "./pages/Moyenne.jsx";
 import HauteurArbre from "./pages/HauteurArbre.jsx";
+import TriInsertion from "./pages/TriInsertion.jsx";
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="extremum-search" element={<ExtremumSearch />} />
         <Route path="moyenne" element={<Moyenne />} />
         <Route path="hauteur-arbre" element={<HauteurArbre />} />
+        <Route path="tri-insertion" element={<TriInsertion />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
