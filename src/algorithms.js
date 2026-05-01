@@ -108,6 +108,15 @@ export const ALGORITHMS = [
     available: true,
   },
   {
+    id: "knn",
+    label: "k plus proches voisins",
+    sublabel: "k-NN",
+    path: "/knn",
+    description: "Classer un point inconnu en lui attribuant la classe majoritaire parmi ses k plus proches voisins dans l'espace des données.",
+    category: "Intelligence artificielle",
+    available: true,
+  },
+  {
     id: "dijkstra",
     label: "Plus Court Chemin",
     sublabel: "Dijkstra",

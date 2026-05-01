@@ -13,6 +13,7 @@ import HauteurArbre from "./pages/HauteurArbre.jsx";
 import TriInsertion from "./pages/TriInsertion.jsx";
 import TriSelection from "./pages/TriSelection.jsx";
 import TriFusion from "./pages/TriFusion.jsx";
+import KNN from "./pages/KNN.jsx";
 
 export default function App() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="tri-insertion" element={<TriInsertion />} />
         <Route path="tri-selection" element={<TriSelection />} />
         <Route path="tri-fusion" element={<TriFusion />} />
+        <Route path="knn" element={<KNN />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
