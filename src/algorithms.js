@@ -81,6 +81,15 @@ export const ALGORITHMS = [
     available: true,
   },
   {
+    id: "tri-fusion",
+    label: "Tri Fusion",
+    sublabel: "Merge Sort",
+    path: "/tri-fusion",
+    description: "Diviser récursivement le tableau en deux moitiés, trier chaque moitié, puis fusionner — paradigme « diviser pour régner ».",
+    category: "Tris",
+    available: true,
+  },
+  {
     id: "boyer-moore",
     label: "Recherche de Motif",
     sublabel: "Boyer-Moore",
