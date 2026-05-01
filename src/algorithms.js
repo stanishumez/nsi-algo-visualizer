@@ -99,6 +99,15 @@ export const ALGORITHMS = [
     available: true,
   },
   {
+    id: "bfs-arbre",
+    label: "Parcours en Largeur d'un Arbre",
+    sublabel: "BFS Arbre",
+    path: "/bfs-arbre",
+    description: "Explorer un arbre binaire niveau par niveau à l'aide d'une file FIFO — chaque niveau est entièrement visité avant de passer au suivant.",
+    category: "Arbres, arbres binaires et ABR",
+    available: true,
+  },
+  {
     id: "hauteur-arbre",
     label: "Hauteur d'un Arbre",
     sublabel: "Hauteur",
