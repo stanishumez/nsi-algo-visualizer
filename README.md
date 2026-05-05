@@ -1,112 +1,139 @@
-# Visualiseur d'algorithmes NSI
+# NSI · Algo Visualizer
 
-Outil pédagogique interactif pour visualiser des algorithmes et structures de données du programme de Terminale NSI, avec mise en évidence du code Python correspondant.
+Visualiseur interactif d'algorithmes pour les élèves de **Première et Terminale NSI**.  
+Chaque algorithme est décomposé pas à pas, avec le code Python synchronisé, des explications en français et un bloc de complexité.
 
-## Contenu disponible
-
-**Parcours de graphes**
-- BFS — Parcours en Largeur (Breadth-First Search)
-- DFS — Parcours en Profondeur (Depth-First Search)
-
-**Structures de données**
-- Stack — La Pile (LIFO)
-- Queue — La File (FIFO)
-
-**Parcours séquentiel d'un tableau**
-- Recherche d'Occurrence — Parcours séquentiel
-- Recherche d'un Extremum — Maximum / Minimum
-
-**Recherche textuelle**
-- Boyer-Moore — Recherche de Motif
-
-## Algorithmes à connaître
-
-Voici la liste stricte et exhaustive des algorithmes inscrits au Bulletin Officiel (BO) du programme de NSI, qu'il faut savoir comprendre, tracer et implémenter en Python pour le Baccalauréat.
-
-### Classe de Première
-
-**1. Parcours séquentiel d'un tableau**
-* Recherche d'une occurrence.
-* Recherche d'un extremum (minimum ou maximum).
-* Calcul d'une moyenne.
-
-**2. Algorithmes de tri (complexité quadratique)**
-* Tri par sélection.
-* Tri par insertion.
-
-**3. Algorithmique avancée (bases)**
-* **Recherche dichotomique :** Recherche d'une valeur dans un tableau trié.
-* **Algorithmes gloutons :** Résolution approchée de problèmes d'optimisation (ex: problème du rendu de monnaie, problème du sac à dos).
-* **Intelligence Artificielle :** Algorithme des *k* plus proches voisins (k-NN).
+Déployé sur **Cloudflare Pages** — navigation clavier (← → Espace).
 
 ---
 
-### Classe de Terminale
+## Algorithmes implémentés
 
-**1. Méthode "Diviser pour régner"**
-* Tri fusion.
-* Rotation d'une image bitmap d'un quart de tour.
+### Parcours de graphes
+| Algorithme | Niveau | Route |
+|---|---|---|
+| BFS — Parcours en largeur | Terminale | `/bfs` |
+| DFS — Parcours en profondeur | Terminale | `/dfs` |
 
-**2. Programmation dynamique**
-* Résolution de problèmes avec mémorisation pour éviter les calculs redondants (ex: rendu de monnaie exact, alignement de séquences).
+### Arbres, arbres binaires et ABR
+| Algorithme | Niveau | Route |
+|---|---|---|
+| BFS Arbre — Parcours en largeur | Terminale | `/bfs-arbre` |
+| Hauteur d'un arbre binaire | Terminale | `/hauteur-arbre` |
 
-**3. Recherche textuelle**
-* Algorithme de Boyer-Moore pour la recherche d'un motif dans un texte.
+### Tris
+| Algorithme | Complexité pire cas | Niveau | Route |
+|---|---|---|---|
+| Tri par Insertion | O(n²) — O(n) meilleur cas | Première | `/tri-insertion` |
+| Tri par Sélection | O(n²) dans tous les cas | Première | `/tri-selection` |
+| Tri Fusion | O(n log n) garanti | Terminale | `/tri-fusion` |
 
-**4. Algorithmes sur les Arbres Binaires et ABR**
-* Calcul de la taille et de la hauteur d'un arbre.
-* Parcours d'arbres en profondeur (préfixe, infixe, suffixe/postfixe).
-* Parcours d'arbres en largeur.
-* Recherche d'une clé dans un Arbre Binaire de Recherche (ABR).
-* Insertion d'une clé dans un ABR.
+### Parcours séquentiel d'un tableau
+| Algorithme | Niveau | Route |
+|---|---|---|
+| Recherche d'un extremum (max/min) | Première | `/extremum-search` |
+| Recherche d'occurrence | Première | `/occurrence-search` |
+| Calcul de la moyenne | Première | `/moyenne` |
 
-**5. Algorithmes sur les Graphes**
-* Parcours en profondeur (DFS).
-* Parcours en largeur (BFS).
-* Repérage de la présence de cycles dans un graphe.
-* Recherche de chemin (souvent lié à l'algorithme de Dijkstra via l'étude du protocole de routage OSPF).
+### Structures de données
+| Structure | Niveau | Route |
+|---|---|---|
+| Pile (Stack — LIFO) | Première | `/stack` |
+| File (Queue — FIFO) | Première | `/queue` |
 
-## Fonctionnalités
+### Algorithmes gloutons
+| Algorithme | Niveau | Route |
+|---|---|---|
+| Rendu de monnaie | Terminale | `/rendu-monnaie` |
 
-**Visualiseurs pas-à-pas** (BFS, DFS)
-- Graphe rendu en SVG avec code couleur selon l'état de chaque nœud
-- Panneau d'état : file/pile de l'algorithme et sommets visités en temps réel
-- Code Python synchronisé : la ligne en cours d'exécution est surlignée à chaque étape
-- Navigation clavier (touches fléchées ou espace)
+### Recherche textuelle
+| Algorithme | Niveau | Route |
+|---|---|---|
+| Boyer-Moore | Terminale | `/boyer-moore` |
 
-**Visualiseurs interactifs** (Pile, File)
-- Interaction libre : empiler/dépiler, enfiler/défiler avec une valeur quelconque
-- Mise en évidence du code Python selon la dernière opération effectuée
-- Panneau état en temps réel (taille, tête/sommet, est_vide())
-- Journal des dernières opérations
+### Intelligence artificielle
+| Algorithme | Niveau | Route |
+|---|---|---|
+| k-NN — k plus proches voisins | Terminale | `/knn` |
 
-**Commun**
-- Explications détaillées en français
-- Thème clair/sombre selon les préférences système
+---
 
-## Installation
+## Algorithmes à implémenter
 
-```bash
-npm install
-npm run dev
-```
+### Parcours de graphes
+| Algorithme | Priorité | Notes |
+|---|---|---|
+| Dijkstra — Plus court chemin | Haute | Déjà listé comme "bientôt" dans la nav |
+
+### Arbres, arbres binaires et ABR
+| Algorithme | Priorité | Notes |
+|---|---|---|
+| Parcours préfixe / infixe / postfixe | Haute | Complète naturellement le BFS arbre |
+| Insertion dans un ABR | Moyenne | Propriété d'ordre + recherche |
+| Recherche dans un ABR | Moyenne | Lien avec la recherche dichotomique |
+
+### Tris
+| Algorithme | Priorité | Notes |
+|---|---|---|
+| Tri rapide (Quicksort) | Moyenne | O(n log n) moyen, O(n²) pire cas — notion de pivot |
+
+### Recherche
+| Algorithme | Priorité | Notes |
+|---|---|---|
+| Recherche dichotomique | Haute | Tableau trié, O(log n) — programme Première |
+
+### Algorithmes gloutons
+| Algorithme | Priorité | Notes |
+|---|---|---|
+| Problème du sac à dos (version gloutonne) | Moyenne | Contraste avec la version par programmation dynamique |
+
+### Programmation dynamique
+| Algorithme | Priorité | Notes |
+|---|---|---|
+| Rendu de monnaie optimal | Haute | Complète le pendant glouton déjà présent |
+
+---
+
+## Stack technique
+
+- **React 19** + **React Router 7**
+- **Vite 8** (build + HMR)
+- **Cloudflare Pages** — déploiement via `wrangler`
+- Styles entièrement en inline JSX — pas de framework CSS
+- Thème clair/sombre automatique (`prefers-color-scheme`)
 
 ## Commandes
 
 ```bash
-npm run dev      # Serveur de développement (HMR)
+npm run dev      # Serveur de développement (Vite HMR)
 npm run build    # Build de production
-npm run preview  # Aperçu du build de production
+npm run preview  # Aperçu local du build (Wrangler)
 npm run lint     # ESLint
 ```
 
-## Ajouter une page
+## Structure
 
-1. Ajouter une entrée dans `src/algorithms.js` (`available: true`, `category: "..."`)
-2. Créer `src/pages/MaPage.jsx` — modèle pas-à-pas : `BFS.jsx`, modèle interactif : `Stack.jsx`
-3. Ajouter `<Route path="ma-page" element={<MaPage />} />` dans `src/App.jsx`
-
-## Stack technique
-
-- React 19 + Vite + React Router
-- Aucune dépendance UI externe — styles inline, SVG natif
+```
+src/
+├── App.jsx             # Routes
+├── Layout.jsx          # Nav dropdowns + thème clair/sombre
+├── algorithms.js       # Registre central (id, label, route, catégorie, available)
+├── themes.js           # Tokens de couleur clair/sombre
+└── pages/
+    ├── Home.jsx
+    ├── BFS.jsx
+    ├── DFS.jsx
+    ├── BFSArbre.jsx
+    ├── HauteurArbre.jsx
+    ├── TriInsertion.jsx
+    ├── TriSelection.jsx
+    ├── TriFusion.jsx
+    ├── ExtremumSearch.jsx
+    ├── OccurrenceSearch.jsx
+    ├── Moyenne.jsx
+    ├── Stack.jsx
+    ├── Queue.jsx
+    ├── RenduMonnaie.jsx
+    ├── BoyerMoore.jsx
+    └── KNN.jsx
+```
