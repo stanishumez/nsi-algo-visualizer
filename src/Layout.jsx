@@ -8,6 +8,7 @@ const CATEGORY_SHORT = {
   "Structures de données":            "Structures",
   "Parcours séquentiel d'un tableau": "Tableaux",
   "Tris":                             "Tris",
+  "Algorithmes gloutons":             "Gloutons",
   "Intelligence artificielle":        "IA",
   "Arbres, arbres binaires et ABR":   "Arbres",
   "Recherche textuelle":              "Recherche",

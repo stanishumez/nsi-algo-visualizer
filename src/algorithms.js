@@ -117,6 +117,15 @@ export const ALGORITHMS = [
     available: true,
   },
   {
+    id: "rendu-monnaie",
+    label: "Rendu de Monnaie",
+    sublabel: "Rendu Monnaie",
+    path: "/rendu-monnaie",
+    description: "Rendre la monnaie avec le minimum de pièces en choisissant toujours la plus grande pièce possible — exemple classique d'algorithme glouton.",
+    category: "Algorithmes gloutons",
+    available: true,
+  },
+  {
     id: "knn",
     label: "k plus proches voisins",
     sublabel: "k-NN",
