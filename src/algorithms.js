@@ -117,6 +117,15 @@ export const ALGORITHMS = [
     available: true,
   },
   {
+    id: "sac-a-dos",
+    label: "Problème du Sac à Dos",
+    sublabel: "Sac à Dos",
+    path: "/sac-a-dos",
+    description: "Maximiser la valeur emportée en triant les objets par ratio valeur/poids et en les prenant dans l'ordre — avec le contre-exemple de la version 0/1.",
+    category: "Algorithmes gloutons",
+    available: true,
+  },
+  {
     id: "rendu-monnaie",
     label: "Rendu de Monnaie",
     sublabel: "Rendu Monnaie",
