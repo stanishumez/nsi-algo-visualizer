@@ -63,6 +63,15 @@ export const ALGORITHMS = [
     available: true,
   },
   {
+    id: "recherche-dichotomique",
+    label: "Recherche Dichotomique",
+    sublabel: "Dichotomie",
+    path: "/recherche-dichotomique",
+    description: "Rechercher une valeur dans un tableau trié en éliminant la moitié restante à chaque comparaison.",
+    category: "Recherche dans un tableau",
+    available: true,
+  },
+  {
     id: "tri-insertion",
     label: "Tri par Insertion",
     sublabel: "Tri Insertion",

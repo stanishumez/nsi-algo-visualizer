@@ -35,6 +35,11 @@ Déployé sur **Cloudflare Pages** — navigation clavier (← → Espace).
 | Recherche d'occurrence | Première | `/occurrence-search` |
 | Calcul de la moyenne | Première | `/moyenne` |
 
+### Recherche dans un tableau
+| Algorithme | Niveau | Route |
+|---|---|---|
+| Recherche dichotomique | Première | `/recherche-dichotomique` |
+
 ### Structures de données
 | Structure | Niveau | Route |
 |---|---|---|
@@ -76,11 +81,6 @@ Déployé sur **Cloudflare Pages** — navigation clavier (← → Espace).
 | Algorithme | Priorité | Notes |
 |---|---|---|
 | Tri rapide (Quicksort) | Moyenne | O(n log n) moyen, O(n²) pire cas — notion de pivot |
-
-### Recherche
-| Algorithme | Priorité | Notes |
-|---|---|---|
-| Recherche dichotomique | Haute | Tableau trié, O(log n) — programme Première |
 
 ### Algorithmes gloutons
 | Algorithme | Priorité | Notes |
@@ -131,6 +131,7 @@ src/
     ├── ExtremumSearch.jsx
     ├── OccurrenceSearch.jsx
     ├── Moyenne.jsx
+    ├── RechercheDichotomique.jsx
     ├── Stack.jsx
     ├── Queue.jsx
     ├── RenduMonnaie.jsx

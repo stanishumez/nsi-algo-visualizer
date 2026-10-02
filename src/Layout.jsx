@@ -12,6 +12,7 @@ const CATEGORY_SHORT = {
   "Intelligence artificielle":        "IA",
   "Arbres, arbres binaires et ABR":   "Arbres",
   "Recherche textuelle":              "Recherche",
+  "Recherche dans un tableau":        "Recherche",
 };
 
 function groupByCategory(algorithms) {

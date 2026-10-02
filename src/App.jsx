@@ -17,6 +17,7 @@ import KNN from "./pages/KNN.jsx";
 import BFSArbre from "./pages/BFSArbre.jsx";
 import RenduMonnaie from "./pages/RenduMonnaie.jsx";
 import SacADos from "./pages/SacADos.jsx";
+import RechercheDichotomique from "./pages/RechercheDichotomique.jsx";
 
 export default function App() {
   return (
@@ -39,6 +40,7 @@ export default function App() {
         <Route path="bfs-arbre" element={<BFSArbre />} />
         <Route path="rendu-monnaie" element={<RenduMonnaie />} />
         <Route path="sac-a-dos" element={<SacADos />} />
+        <Route path="recherche-dichotomique" element={<RechercheDichotomique />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
