@@ -11,7 +11,7 @@ const CATEGORY_SHORT = {
   "Algorithmes gloutons":             "Gloutons",
   "Intelligence artificielle":        "IA",
   "Arbres, arbres binaires et ABR":   "Arbres",
-  "Recherche textuelle":              "Recherche",
+  "Recherche textuelle":              "Texte",
   "Recherche dans un tableau":        "Recherche",
 };
 
