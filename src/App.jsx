@@ -15,6 +15,11 @@ import HauteurArbre from "./pages/HauteurArbre.jsx";
 import ParcoursArbre from "./pages/ParcoursArbre.jsx";
 import ArbreBinaireRecherche from "./pages/ArbreBinaireRecherche.jsx";
 import Dijkstra from "./pages/Dijkstra.jsx";
+import RenduMonnaieDynamique from "./pages/RenduMonnaieDynamique.jsx";
+import AlignementSequences from "./pages/AlignementSequences.jsx";
+import RotationImage from "./pages/RotationImage.jsx";
+import FileDeuxPiles from "./pages/FileDeuxPiles.jsx";
+import RepresentationsGraphe from "./pages/RepresentationsGraphe.jsx";
 import TriInsertion from "./pages/TriInsertion.jsx";
 import TriSelection from "./pages/TriSelection.jsx";
 import TriFusion from "./pages/TriFusion.jsx";
@@ -45,6 +50,11 @@ export default function App() {
         <Route path="abr-recherche" element={<ArbreBinaireRecherche key="recherche" mode="recherche" />} />
         <Route path="abr-insertion" element={<ArbreBinaireRecherche key="insertion" mode="insertion" />} />
         <Route path="dijkstra" element={<Dijkstra />} />
+        <Route path="rendu-monnaie-dynamique" element={<RenduMonnaieDynamique />} />
+        <Route path="alignement-sequences" element={<AlignementSequences />} />
+        <Route path="rotation-image" element={<RotationImage />} />
+        <Route path="file-deux-piles" element={<FileDeuxPiles />} />
+        <Route path="representations-graphe" element={<RepresentationsGraphe />} />
         <Route path="tri-insertion" element={<TriInsertion />} />
         <Route path="tri-selection" element={<TriSelection />} />
         <Route path="tri-fusion" element={<TriFusion />} />

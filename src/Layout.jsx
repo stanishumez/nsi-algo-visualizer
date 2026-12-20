@@ -13,7 +13,12 @@ const CATEGORY_SHORT = {
   "Arbres, arbres binaires et ABR":   "Arbres",
   "Recherche textuelle":              "Texte",
   "Recherche dans un tableau":        "Recherche",
+  "Programmation dynamique":          "Dynamique",
+  "Diviser pour régner":              "Diviser",
 };
+
+// Largeur sous laquelle les menus par catégorie ne tiennent plus sur une ligne
+const NAV_BREAKPOINT = 1180;
 
 function groupByCategory(algorithms) {
   const map = new Map();
@@ -30,7 +35,7 @@ export default function Layout() {
   );
   const [openCat,    setOpenCat]    = useState(null);
   const [hoveredId,  setHoveredId]  = useState(null);
-  const [isMobile,   setIsMobile]   = useState(() => window.innerWidth < 768);
+  const [isMobile,   setIsMobile]   = useState(() => window.innerWidth < NAV_BREAKPOINT);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [level, setLevel] = useState("Tous");
 
@@ -44,7 +49,7 @@ export default function Layout() {
   }, []);
 
   useEffect(() => {
-    const onResize = () => setIsMobile(window.innerWidth < 768);
+    const onResize = () => setIsMobile(window.innerWidth < NAV_BREAKPOINT);
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
@@ -70,7 +75,7 @@ export default function Layout() {
         zIndex: 100,
       }}>
         <div style={{
-          maxWidth: 1100, margin: "0 auto",
+          maxWidth: 1400, margin: "0 auto",
           padding: "0 clamp(12px, 4%, 48px)",
           height: "100%",
           display: "flex", alignItems: "center", gap: 8,
@@ -127,7 +132,7 @@ export default function Layout() {
                     {/* Déclencheur */}
                     <button style={{
                       display: "flex", alignItems: "center", gap: 5,
-                      padding: "5px 11px",
+                      padding: "5px 8px",
                       borderRadius: 6,
                       fontSize: 12,
                       fontWeight: 700,

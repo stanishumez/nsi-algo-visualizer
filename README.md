@@ -54,12 +54,27 @@ Chaque algorithme est décomposé pas à pas, avec le code Python synchronisé, 
 |---|---|---|
 | Pile (Stack — LIFO) | Terminale | `/stack` |
 | File (Queue — FIFO) | Terminale | `/queue` |
+| File implémentée avec deux piles | Terminale | `/file-deux-piles` |
+| Représentations d'un graphe (matrice ↔ listes) | Terminale | `/representations-graphe` |
 
 ### Algorithmes gloutons
 | Algorithme | Niveau | Route |
 |---|---|---|
 | Rendu de monnaie | Première | `/rendu-monnaie` |
 | Problème du sac à dos | Première | `/sac-a-dos` |
+
+### Programmation dynamique
+| Algorithme | Niveau | Route |
+|---|---|---|
+| Rendu de monnaie optimal | Terminale | `/rendu-monnaie-dynamique` |
+| Alignement de séquences | Terminale | `/alignement-sequences` |
+
+### Diviser pour régner
+| Algorithme | Niveau | Route |
+|---|---|---|
+| Rotation d'une image d'un quart de tour | Terminale | `/rotation-image` |
+
+Le tri fusion, autre exemple de « diviser pour régner », est rangé avec les tris.
 
 ### Recherche textuelle
 | Algorithme | Niveau | Route |
@@ -87,13 +102,7 @@ Tout l'algorithmique du programme de Première est couvert.
 
 ### Terminale
 
-| Rubrique | Algorithme | Notes |
-|---|---|---|
-| Programmation dynamique | Rendu de monnaie optimal | Contraste avec la version gloutonne |
-| Programmation dynamique | Alignement de séquences | Exemple cité par le programme |
-| Diviser pour régner | Rotation d'une image d'un quart de tour | Exemple cité, coût en mémoire constant |
-| Structures de données | File implémentée avec deux piles | Distinguer interface et implémentation |
-| Structures de données | Matrice d'adjacence ↔ listes de successeurs | Passer d'une représentation à une autre |
+Tout l'algorithmique du programme de Terminale est couvert.
 
 ### Hors programme strict
 
@@ -136,6 +145,7 @@ src/
     ├── RechercheChemin.jsx
     ├── DetectionCycle.jsx
     ├── Dijkstra.jsx
+    ├── RepresentationsGraphe.jsx
     ├── BFSArbre.jsx
     ├── HauteurArbre.jsx      # hauteur et taille (prop mode)
     ├── ParcoursArbre.jsx
@@ -149,8 +159,12 @@ src/
     ├── RechercheDichotomique.jsx
     ├── Stack.jsx
     ├── Queue.jsx
+    ├── FileDeuxPiles.jsx
     ├── RenduMonnaie.jsx
     ├── SacADos.jsx
+    ├── RenduMonnaieDynamique.jsx
+    ├── AlignementSequences.jsx
+    ├── RotationImage.jsx
     ├── BoyerMoore.jsx
     └── KNN.jsx
 ```
