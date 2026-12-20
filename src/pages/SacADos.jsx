@@ -267,7 +267,7 @@ function BagViz({ sac, poidsTotal, valeurTotale, capacite, T }) {
 export default function SacADos() {
   const { T } = useOutletContext();
 
-  const [steps,   setSteps]   = useState(() => buildSteps(DEFAULT_ITEMS, DEFAULT_CAPACITY));
+  const [steps]              = useState(() => buildSteps(DEFAULT_ITEMS, DEFAULT_CAPACITY));
   const [stepIdx, setStepIdx] = useState(0);
 
   const next = useCallback(() => setStepIdx(s => Math.min(s + 1, steps.length - 1)), [steps.length]);

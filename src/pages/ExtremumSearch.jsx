@@ -185,7 +185,7 @@ export default function ExtremumSearch() {
     outline: "none", width: "100%",
   };
 
-  const modeBtn = (m, label) => ({
+  const modeBtn = (m) => ({
     background: mode === m ? "linear-gradient(135deg, #2563eb, #7c3aed)" : T.btnPrevEnabled.bg,
     color:      mode === m ? "#fff" : T.btnPrevEnabled.color,
     border:     `1px solid ${mode === m ? "transparent" : T.btnPrevEnabled.border}`,
@@ -227,8 +227,8 @@ export default function ExtremumSearch() {
               Appliquer
             </button>
             <div style={{ display: "flex", gap: 8, flexShrink: 0, alignItems: "center" }}>
-              <button onClick={() => switchMode("max")} style={modeBtn("max", "Maximum")}>Maximum</button>
-              <button onClick={() => switchMode("min")} style={modeBtn("min", "Minimum")}>Minimum</button>
+              <button onClick={() => switchMode("max")} style={modeBtn("max")}>Maximum</button>
+              <button onClick={() => switchMode("min")} style={modeBtn("min")}>Minimum</button>
             </div>
           </div>
         </div>

@@ -136,7 +136,6 @@ export default function TriInsertion() {
   const { T } = useOutletContext();
 
   const [tableauInput, setTableauInput] = useState(DEFAULT_TABLEAU.join(" "));
-  const [tableau,      setTableau]      = useState(DEFAULT_TABLEAU);
   const [steps,        setSteps]        = useState(() => buildSteps(DEFAULT_TABLEAU));
   const [stepIdx,      setStepIdx]      = useState(0);
 
@@ -145,7 +144,6 @@ export default function TriInsertion() {
   const apply = () => {
     const t = parseTableau(tableauInput);
     if (t.length === 0) return;
-    setTableau(t);
     setTableauInput(t.join(" "));
     rebuild(t);
   };

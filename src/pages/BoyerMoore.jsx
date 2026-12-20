@@ -219,7 +219,7 @@ export default function BoyerMoore() {
   };
 
   const patternCellStyle = (pIdx) => {
-    const { phase, textCharIdx, charMatch, textOffset, patternIdx } = current;
+    const { phase, charMatch, patternIdx } = current;
     const isFullMatch    = phase === "found";
     const isCompared     = pIdx === patternIdx && phase !== "align";
     const isAlreadyRight = patternIdx >= 0 && pIdx > patternIdx &&

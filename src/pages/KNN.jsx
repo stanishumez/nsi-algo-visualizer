@@ -276,7 +276,7 @@ function ScatterPlot({ data, query, current, T, onClickSvg }) {
 }
 
 // ── Tableau de distances ─────────────────────────────────────────────────────
-function DistanceTable({ sortedDists, neighbors, k, data, T }) {
+function DistanceTable({ sortedDists, neighbors, k, T }) {
   if (sortedDists.length === 0) return null;
   return (
     <div style={{ overflowX: "auto" }}>
@@ -365,14 +365,6 @@ export default function KNN() {
 
   const showTable = ["sort", "select", "vote", "result"].includes(current.phase);
   const showComputed = current.phase === "compute";
-
-  const inputStyle = {
-    padding: "8px 12px", borderRadius: 7,
-    border: `1px solid ${T.cardBorder}`,
-    background: T.pageBg, color: T.textPrimary,
-    fontFamily: "'Courier New', monospace", fontSize: 14,
-    outline: "none",
-  };
 
   return (
     <div style={{ padding: "24px clamp(12px, 4%, 48px)" }}>
