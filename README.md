@@ -130,43 +130,72 @@ npm run lint     # ESLint
 ## Structure
 
 ```
-src/
-├── App.jsx             # Routes
-├── Layout.jsx          # Nav dropdowns + thème clair/sombre
-├── algorithms.js       # Registre central (id, label, route, catégorie, available)
-├── themes.js           # Tokens de couleur clair/sombre
-└── pages/
-    ├── Home.jsx
-    ├── BFS.jsx
-    ├── DFS.jsx
-    ├── RechercheChemin.jsx
-    ├── DetectionCycle.jsx
-    ├── Dijkstra.jsx
-    ├── RepresentationsGraphe.jsx
-    ├── BFSArbre.jsx
-    ├── HauteurArbre.jsx      # hauteur et taille (prop mode)
-    ├── ParcoursArbre.jsx
-    ├── ArbreBinaireRecherche.jsx  # recherche et insertion (prop mode)
-    ├── TriInsertion.jsx
-    ├── TriSelection.jsx
-    ├── TriFusion.jsx
-    ├── TriRapide.jsx
-    ├── ExtremumSearch.jsx
-    ├── OccurrenceSearch.jsx
-    ├── Moyenne.jsx
-    ├── TableDonnees.jsx      # recherche et tri (prop mode)
-    ├── RechercheDichotomique.jsx
-    ├── Stack.jsx
-    ├── Queue.jsx
-    ├── FileDeuxPiles.jsx
-    ├── RenduMonnaie.jsx
-    ├── SacADos.jsx
-    ├── RenduMonnaieDynamique.jsx
-    ├── AlignementSequences.jsx
-    ├── RotationImage.jsx
-    ├── Recursivite.jsx
-    ├── BoyerMoore.jsx
-    └── KNN.jsx
+.
+├── src/
+│   ├── main.jsx               # Point d'entrée (BrowserRouter)
+│   ├── App.jsx                # Routes
+│   ├── Layout.jsx             # Barre de menus (un menu par libellé court) + thème clair/sombre
+│   ├── algorithms.js          # Registre central : id, label, route, catégorie, niveau
+│   ├── themes.js              # Tokens de couleur clair/sombre
+│   └── pages/                 # Une page autonome par algorithme
+│       ├── Home.jsx
+│       │
+│       │   # Graphes
+│       ├── BFS.jsx
+│       ├── DFS.jsx
+│       ├── RechercheChemin.jsx
+│       ├── DetectionCycle.jsx
+│       ├── Dijkstra.jsx
+│       │
+│       │   # Structures
+│       ├── Stack.jsx
+│       ├── Queue.jsx
+│       ├── FileDeuxPiles.jsx
+│       ├── RepresentationsGraphe.jsx
+│       │
+│       │   # Tableaux
+│       ├── ExtremumSearch.jsx
+│       ├── OccurrenceSearch.jsx
+│       ├── Moyenne.jsx
+│       ├── TableDonnees.jsx          # recherche et tri (prop mode)
+│       │
+│       │   # Recherche
+│       ├── RechercheDichotomique.jsx
+│       │
+│       │   # Tris
+│       ├── TriInsertion.jsx
+│       ├── TriSelection.jsx
+│       ├── TriFusion.jsx
+│       ├── TriRapide.jsx
+│       │
+│       │   # Texte
+│       ├── BoyerMoore.jsx
+│       │
+│       │   # Arbres
+│       ├── BFSArbre.jsx
+│       ├── HauteurArbre.jsx          # hauteur et taille (prop mode)
+│       ├── ParcoursArbre.jsx
+│       ├── ArbreBinaireRecherche.jsx # recherche et insertion (prop mode)
+│       │
+│       │   # Gloutons
+│       ├── RenduMonnaie.jsx
+│       ├── SacADos.jsx
+│       │
+│       │   # IA
+│       ├── KNN.jsx
+│       │
+│       │   # Dynamique
+│       ├── RenduMonnaieDynamique.jsx
+│       ├── AlignementSequences.jsx
+│       │
+│       │   # Récursivité
+│       ├── Recursivite.jsx
+│       └── RotationImage.jsx
+├── public/                    # favicon et icônes
+├── docs/screenshot.png        # Capture affichée dans ce README
+├── wrangler.jsonc             # Déploiement Cloudflare Workers (fichiers statiques)
+├── CLAUDE.md                  # Guide du dépôt pour Claude Code
+└── LICENSE                    # MIT
 ```
 
 ## Licence
