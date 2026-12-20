@@ -18,6 +18,8 @@ import Dijkstra from "./pages/Dijkstra.jsx";
 import RenduMonnaieDynamique from "./pages/RenduMonnaieDynamique.jsx";
 import AlignementSequences from "./pages/AlignementSequences.jsx";
 import RotationImage from "./pages/RotationImage.jsx";
+import Recursivite from "./pages/Recursivite.jsx";
+import TriRapide from "./pages/TriRapide.jsx";
 import FileDeuxPiles from "./pages/FileDeuxPiles.jsx";
 import RepresentationsGraphe from "./pages/RepresentationsGraphe.jsx";
 import TriInsertion from "./pages/TriInsertion.jsx";
@@ -53,6 +55,8 @@ export default function App() {
         <Route path="rendu-monnaie-dynamique" element={<RenduMonnaieDynamique />} />
         <Route path="alignement-sequences" element={<AlignementSequences />} />
         <Route path="rotation-image" element={<RotationImage />} />
+        <Route path="recursivite" element={<Recursivite />} />
+        <Route path="tri-rapide" element={<TriRapide />} />
         <Route path="file-deux-piles" element={<FileDeuxPiles />} />
         <Route path="representations-graphe" element={<RepresentationsGraphe />} />
         <Route path="tri-insertion" element={<TriInsertion />} />

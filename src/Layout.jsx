@@ -14,7 +14,7 @@ const CATEGORY_SHORT = {
   "Recherche textuelle":              "Texte",
   "Recherche dans un tableau":        "Recherche",
   "Programmation dynamique":          "Dynamique",
-  "Diviser pour régner":              "Diviser",
+  "Récursivité et diviser pour régner": "Récursivité",
 };
 
 // Largeur sous laquelle les menus par catégorie ne tiennent plus sur une ligne

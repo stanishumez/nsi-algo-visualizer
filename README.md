@@ -36,6 +36,7 @@ Chaque algorithme est décomposé pas à pas, avec le code Python synchronisé, 
 | Tri par Insertion | O(n²) — O(n) meilleur cas | Première | `/tri-insertion` |
 | Tri par Sélection | O(n²) dans tous les cas | Première | `/tri-selection` |
 | Tri Fusion | O(n log n) garanti | Terminale | `/tri-fusion` |
+| Tri Rapide (hors programme strict) | O(n log n) moyen — O(n²) pire cas | Terminale | `/tri-rapide` |
 
 ### Parcours séquentiel d'un tableau
 | Algorithme | Niveau | Route |
@@ -69,9 +70,10 @@ Chaque algorithme est décomposé pas à pas, avec le code Python synchronisé, 
 | Rendu de monnaie optimal | Terminale | `/rendu-monnaie-dynamique` |
 | Alignement de séquences | Terminale | `/alignement-sequences` |
 
-### Diviser pour régner
+### Récursivité et diviser pour régner
 | Algorithme | Niveau | Route |
 |---|---|---|
+| Récursivité — factorielle, Fibonacci, pile d'appels | Terminale | `/recursivite` |
 | Rotation d'une image d'un quart de tour | Terminale | `/rotation-image` |
 
 Le tri fusion, autre exemple de « diviser pour régner », est rangé avec les tris.
@@ -103,13 +105,6 @@ Tout l'algorithmique du programme de Première est couvert.
 ### Terminale
 
 Tout l'algorithmique du programme de Terminale est couvert.
-
-### Hors programme strict
-
-| Algorithme | Notes |
-|---|---|
-| Récursivité — pile d'appels | Factorielle, Fibonacci… |
-| Tri rapide (Quicksort) | Notion de pivot, O(n log n) en moyenne |
 
 ---
 
@@ -153,6 +148,7 @@ src/
     ├── TriInsertion.jsx
     ├── TriSelection.jsx
     ├── TriFusion.jsx
+    ├── TriRapide.jsx
     ├── ExtremumSearch.jsx
     ├── OccurrenceSearch.jsx
     ├── Moyenne.jsx
@@ -165,6 +161,7 @@ src/
     ├── RenduMonnaieDynamique.jsx
     ├── AlignementSequences.jsx
     ├── RotationImage.jsx
+    ├── Recursivite.jsx
     ├── BoyerMoore.jsx
     └── KNN.jsx
 ```
