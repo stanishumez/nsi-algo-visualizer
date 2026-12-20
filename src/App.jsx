@@ -3,6 +3,8 @@ import Layout from "./Layout.jsx";
 import Home from "./pages/Home.jsx";
 import BFS from "./pages/BFS.jsx";
 import DFS from "./pages/DFS.jsx";
+import RechercheChemin from "./pages/RechercheChemin.jsx";
+import DetectionCycle from "./pages/DetectionCycle.jsx";
 import Stack from "./pages/Stack.jsx";
 import Queue from "./pages/Queue.jsx";
 import BoyerMoore from "./pages/BoyerMoore.jsx";
@@ -26,6 +28,8 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="bfs" element={<BFS />} />
         <Route path="dfs" element={<DFS />} />
+        <Route path="recherche-chemin" element={<RechercheChemin />} />
+        <Route path="detection-cycle" element={<DetectionCycle />} />
         <Route path="stack" element={<Stack />} />
         <Route path="queue" element={<Queue />} />
         <Route path="boyer-moore" element={<BoyerMoore />} />

@@ -16,6 +16,8 @@ Chaque algorithme est décomposé pas à pas, avec le code Python synchronisé, 
 |---|---|---|
 | BFS — Parcours en largeur | Terminale | `/bfs` |
 | DFS — Parcours en profondeur | Terminale | `/dfs` |
+| Recherche d'un chemin | Terminale | `/recherche-chemin` |
+| Détection d'un cycle | Terminale | `/detection-cycle` |
 
 ### Arbres, arbres binaires et ABR
 | Algorithme | Niveau | Route |
@@ -68,32 +70,37 @@ Chaque algorithme est décomposé pas à pas, avec le code Python synchronisé, 
 
 ## Algorithmes à implémenter
 
-### Parcours de graphes
-| Algorithme | Priorité | Notes |
-|---|---|---|
-| Dijkstra — Plus court chemin | Haute | Déjà listé comme "bientôt" dans la nav |
+D'après les programmes officiels de spécialité NSI.
 
-### Arbres, arbres binaires et ABR
-| Algorithme | Priorité | Notes |
-|---|---|---|
-| Parcours préfixe / infixe / postfixe | Haute | Complète naturellement le BFS arbre |
-| Insertion dans un ABR | Moyenne | Propriété d'ordre + recherche |
-| Recherche dans un ABR | Moyenne | Lien avec la recherche dichotomique |
+### Première
 
-### Tris
-| Algorithme | Priorité | Notes |
-|---|---|---|
-| Tri rapide (Quicksort) | Moyenne | O(n log n) moyen, O(n²) pire cas — notion de pivot |
+Tout l'algorithmique du programme de Première est couvert.
 
-### Algorithmes gloutons
-| Algorithme | Priorité | Notes |
+| Rubrique | Algorithme | Notes |
 |---|---|---|
-| Problème du sac à dos (version gloutonne) | Moyenne | Contraste avec la version par programmation dynamique |
+| Traitement de données en tables | Recherche dans une table, tri suivant une colonne | Optionnel : le programme autorise une fonction de tri intégrée |
 
-### Programmation dynamique
-| Algorithme | Priorité | Notes |
+### Terminale
+
+| Rubrique | Algorithme | Notes |
 |---|---|---|
-| Rendu de monnaie optimal | Haute | Complète le pendant glouton déjà présent |
+| Arbres | Parcours préfixe / infixe / suffixe | Complète le parcours en largeur déjà présent |
+| Arbres | Taille d'un arbre | Demandée avec la hauteur |
+| Arbres binaires de recherche | Recherche d'une clé | Coût logarithmique si l'arbre est équilibré |
+| Arbres binaires de recherche | Insertion d'une clé | |
+| Programmation dynamique | Rendu de monnaie optimal | Contraste avec la version gloutonne |
+| Programmation dynamique | Alignement de séquences | Exemple cité par le programme |
+| Diviser pour régner | Rotation d'une image d'un quart de tour | Exemple cité, coût en mémoire constant |
+| Structures de données | File implémentée avec deux piles | Distinguer interface et implémentation |
+| Structures de données | Matrice d'adjacence ↔ listes de successeurs | Passer d'une représentation à une autre |
+
+### Hors programme strict
+
+| Algorithme | Notes |
+|---|---|
+| Dijkstra — plus court chemin pondéré | Annoncé « bientôt » dans le menu ; lien avec le routage OSPF |
+| Récursivité — pile d'appels | Factorielle, Fibonacci… |
+| Tri rapide (Quicksort) | Notion de pivot, O(n log n) en moyenne |
 
 ---
 
@@ -126,6 +133,8 @@ src/
     ├── Home.jsx
     ├── BFS.jsx
     ├── DFS.jsx
+    ├── RechercheChemin.jsx
+    ├── DetectionCycle.jsx
     ├── BFSArbre.jsx
     ├── HauteurArbre.jsx
     ├── TriInsertion.jsx
@@ -138,6 +147,7 @@ src/
     ├── Stack.jsx
     ├── Queue.jsx
     ├── RenduMonnaie.jsx
+    ├── SacADos.jsx
     ├── BoyerMoore.jsx
     └── KNN.jsx
 ```
