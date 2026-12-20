@@ -6,6 +6,7 @@ export const ALGORITHMS = [
     path: "/bfs",
     description: "Exploration d'un graphe niveau par niveau à l'aide d'une file d'attente.",
     category: "Parcours de graphes",
+    level: "Terminale",
     available: true,
   },
   {
@@ -15,6 +16,7 @@ export const ALGORITHMS = [
     path: "/dfs",
     description: "Exploration récursive d'un graphe en suivant chaque branche jusqu'au bout.",
     category: "Parcours de graphes",
+    level: "Terminale",
     available: true,
   },
   {
@@ -24,6 +26,7 @@ export const ALGORITHMS = [
     path: "/stack",
     description: "Structure LIFO : le dernier élément ajouté est le premier retiré. Utilisée dans le DFS, les appels de fonctions, l'undo/redo.",
     category: "Structures de données",
+    level: "Terminale",
     available: true,
   },
   {
@@ -33,6 +36,7 @@ export const ALGORITHMS = [
     path: "/queue",
     description: "Structure FIFO : le premier élément ajouté est le premier retiré. Utilisée dans le BFS, la gestion de tâches, les files d'impression.",
     category: "Structures de données",
+    level: "Terminale",
     available: true,
   },
   {
@@ -42,6 +46,7 @@ export const ALGORITHMS = [
     path: "/extremum-search",
     description: "Parcours séquentiel d'un tableau pour en trouver la valeur maximale ou minimale.",
     category: "Parcours séquentiel d'un tableau",
+    level: "Première",
     available: true,
   },
   {
@@ -51,6 +56,7 @@ export const ALGORITHMS = [
     path: "/occurrence-search",
     description: "Parcours d'un tableau de gauche à droite pour compter le nombre d'occurrences d'une valeur.",
     category: "Parcours séquentiel d'un tableau",
+    level: "Première",
     available: true,
   },
   {
@@ -60,6 +66,7 @@ export const ALGORITHMS = [
     path: "/moyenne",
     description: "Parcours séquentiel d'un tableau pour calculer la somme des éléments et en déduire la moyenne.",
     category: "Parcours séquentiel d'un tableau",
+    level: "Première",
     available: true,
   },
   {
@@ -69,6 +76,7 @@ export const ALGORITHMS = [
     path: "/recherche-dichotomique",
     description: "Rechercher une valeur dans un tableau trié en éliminant la moitié restante à chaque comparaison.",
     category: "Recherche dans un tableau",
+    level: "Première",
     available: true,
   },
   {
@@ -78,6 +86,7 @@ export const ALGORITHMS = [
     path: "/tri-insertion",
     description: "Trier un tableau en insérant chaque élément à sa bonne place dans la partie déjà triée, comme des cartes dans la main.",
     category: "Tris",
+    level: "Première",
     available: true,
   },
   {
@@ -87,6 +96,7 @@ export const ALGORITHMS = [
     path: "/tri-selection",
     description: "À chaque passage, sélectionner le minimum de la partie non triée et le placer à sa position définitive.",
     category: "Tris",
+    level: "Première",
     available: true,
   },
   {
@@ -96,6 +106,7 @@ export const ALGORITHMS = [
     path: "/tri-fusion",
     description: "Diviser récursivement le tableau en deux moitiés, trier chaque moitié, puis fusionner — paradigme « diviser pour régner ».",
     category: "Tris",
+    level: "Terminale",
     available: true,
   },
   {
@@ -105,6 +116,7 @@ export const ALGORITHMS = [
     path: "/boyer-moore",
     description: "Recherche d'un motif dans un texte en exploitant la table des mauvais caractères pour sauter des positions.",
     category: "Recherche textuelle",
+    level: "Terminale",
     available: true,
   },
   {
@@ -114,6 +126,7 @@ export const ALGORITHMS = [
     path: "/bfs-arbre",
     description: "Explorer un arbre binaire niveau par niveau à l'aide d'une file FIFO — chaque niveau est entièrement visité avant de passer au suivant.",
     category: "Arbres, arbres binaires et ABR",
+    level: "Terminale",
     available: true,
   },
   {
@@ -123,6 +136,7 @@ export const ALGORITHMS = [
     path: "/hauteur-arbre",
     description: "Calcul récursif de la hauteur d'un arbre binaire en explorant chaque sous-arbre.",
     category: "Arbres, arbres binaires et ABR",
+    level: "Terminale",
     available: true,
   },
   {
@@ -132,6 +146,7 @@ export const ALGORITHMS = [
     path: "/sac-a-dos",
     description: "Maximiser la valeur emportée en triant les objets par ratio valeur/poids et en les prenant dans l'ordre — avec le contre-exemple de la version 0/1.",
     category: "Algorithmes gloutons",
+    level: "Première",
     available: true,
   },
   {
@@ -141,6 +156,7 @@ export const ALGORITHMS = [
     path: "/rendu-monnaie",
     description: "Rendre la monnaie avec le minimum de pièces en choisissant toujours la plus grande pièce possible — exemple classique d'algorithme glouton.",
     category: "Algorithmes gloutons",
+    level: "Première",
     available: true,
   },
   {
@@ -150,6 +166,7 @@ export const ALGORITHMS = [
     path: "/knn",
     description: "Classer un point inconnu en lui attribuant la classe majoritaire parmi ses k plus proches voisins dans l'espace des données.",
     category: "Intelligence artificielle",
+    level: "Première",
     available: true,
   },
   {
@@ -159,6 +176,7 @@ export const ALGORITHMS = [
     path: "/dijkstra",
     description: "Calcul du chemin le plus court depuis une source dans un graphe pondéré.",
     category: "Parcours de graphes",
+    level: "Terminale",
     available: false,
   },
 ];

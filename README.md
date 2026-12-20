@@ -43,13 +43,14 @@ Déployé sur **Cloudflare Pages** — navigation clavier (← → Espace).
 ### Structures de données
 | Structure | Niveau | Route |
 |---|---|---|
-| Pile (Stack — LIFO) | Première | `/stack` |
-| File (Queue — FIFO) | Première | `/queue` |
+| Pile (Stack — LIFO) | Terminale | `/stack` |
+| File (Queue — FIFO) | Terminale | `/queue` |
 
 ### Algorithmes gloutons
 | Algorithme | Niveau | Route |
 |---|---|---|
-| Rendu de monnaie | Terminale | `/rendu-monnaie` |
+| Rendu de monnaie | Première | `/rendu-monnaie` |
+| Problème du sac à dos | Première | `/sac-a-dos` |
 
 ### Recherche textuelle
 | Algorithme | Niveau | Route |
@@ -59,7 +60,7 @@ Déployé sur **Cloudflare Pages** — navigation clavier (← → Espace).
 ### Intelligence artificielle
 | Algorithme | Niveau | Route |
 |---|---|---|
-| k-NN — k plus proches voisins | Terminale | `/knn` |
+| k-NN — k plus proches voisins | Première | `/knn` |
 
 ---
 

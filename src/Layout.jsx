@@ -24,8 +24,6 @@ function groupByCategory(algorithms) {
   return map;
 }
 
-const CATEGORIES = groupByCategory(ALGORITHMS);
-
 export default function Layout() {
   const [dark, setDark] = useState(
     () => window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -34,6 +32,7 @@ export default function Layout() {
   const [hoveredId,  setHoveredId]  = useState(null);
   const [isMobile,   setIsMobile]   = useState(() => window.innerWidth < 768);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [level, setLevel] = useState("Tous");
 
   const location = useLocation();
 
@@ -50,10 +49,10 @@ export default function Layout() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // Ferme le menu mobile à chaque changement de page
-  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
-
   const T = dark ? THEMES.dark : THEMES.light;
+  const categories = groupByCategory(
+    level === "Tous" ? ALGORITHMS : ALGORITHMS.filter(algo => algo.level === level)
+  );
 
   const isCatActive = (algos) =>
     algos.some(a => a.available && location.pathname === a.path);
@@ -82,6 +81,17 @@ export default function Layout() {
             NSI · Algo
           </Link>
 
+          <select
+            aria-label="Filtrer les algorithmes par niveau"
+            value={level}
+            onChange={event => setLevel(event.target.value)}
+            style={{ background: T.pageBg, border: `1px solid ${T.cardBorder}`, borderRadius: 6, color: T.textPrimary, padding: "5px 8px", fontFamily: "'Courier New', monospace", fontSize: 11, cursor: "pointer", flexShrink: 0 }}
+          >
+            <option>Tous</option>
+            <option>Première</option>
+            <option>Terminale</option>
+          </select>
+
           {isMobile ? (
             /* ── Hamburger ── */
             <button
@@ -104,7 +114,7 @@ export default function Layout() {
           ) : (
             /* ── Dropdowns par catégorie ── */
             <div style={{ display: "flex", gap: 2 }}>
-              {[...CATEGORIES.entries()].map(([cat, algos]) => {
+              {[...categories.entries()].map(([cat, algos]) => {
                 const isActive = isCatActive(algos);
                 const isOpen   = openCat === cat;
                 return (
@@ -195,7 +205,6 @@ export default function Layout() {
                                     : isHov && algo.available
                                       ? T.progressBg
                                       : "transparent",
-                                  borderLeft: `3px solid ${isActive ? T.accent : "transparent"}`,
                                   transition: "background 0.15s",
                                 })}
                               >
@@ -238,7 +247,7 @@ export default function Layout() {
           maxHeight: "calc(100vh - 52px)",
           overflowY: "auto",
         }}>
-          {[...CATEGORIES.entries()].map(([cat, algos]) => (
+          {[...categories.entries()].map(([cat, algos]) => (
             <div key={cat}>
               {/* En-tête catégorie */}
               <div style={{
@@ -257,7 +266,10 @@ export default function Layout() {
                 <NavLink
                   key={algo.id}
                   to={algo.available ? algo.path : "#"}
-                  onClick={e => !algo.available && e.preventDefault()}
+                  onClick={e => {
+                    if (!algo.available) e.preventDefault();
+                    else setMobileOpen(false);
+                  }}
                   style={({ isActive }) => ({
                     display: "flex",
                     alignItems: "center",
@@ -267,7 +279,6 @@ export default function Layout() {
                     cursor: algo.available ? "pointer" : "default",
                     opacity: algo.available ? 1 : 0.5,
                     background: isActive ? `${T.accent}18` : "transparent",
-                    borderLeft: `3px solid ${isActive ? T.accent : "transparent"}`,
                   })}
                 >
                   <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
