@@ -5,6 +5,8 @@ Chaque algorithme est décomposé pas à pas, avec le code Python synchronisé, 
 
 **[Voir le site →](https://nsi-algo-visualizer.stanis-643.workers.dev/)** — déployé sur **Cloudflare Workers**, navigation clavier (← → Espace).
 
+![Visualisation pas à pas du parcours en largeur (BFS)](docs/screenshot.png)
+
 ---
 
 ## Algorithmes implémentés
