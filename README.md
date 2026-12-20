@@ -139,3 +139,7 @@ src/
     ├── BoyerMoore.jsx
     └── KNN.jsx
 ```
+
+## Licence
+
+[MIT](LICENSE) © 2026 Stanis Humez — libre réutilisation, y compris en classe.

@@ -7,22 +7,35 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm run dev      # Start dev server (Vite HMR)
 npm run build    # Production build
-npm run preview  # Preview production build
+npm run preview  # Build + local preview with Wrangler
 npm run lint     # ESLint
+npm run deploy   # Build + deploy to Cloudflare (Workers static assets)
 ```
 
 No test suite is configured.
 
 ## Architecture
 
-Single-component React 19 app built with Vite. The entire application lives in `src/App.jsx` (~392 lines) — no routing, no external state management, no component decomposition.
+React 19 + React Router 7 app built with Vite, deployed on Cloudflare via `wrangler` (SPA fallback in `wrangler.jsonc`).
 
-**Data flow in `App.jsx`:**
+- `src/App.jsx` — route table; every page is nested under `Layout`.
+- `src/Layout.jsx` — nav (dropdowns by category, level filter, mobile menu) and light/dark theme (follows `prefers-color-scheme`). Passes `{ T, dark }` to pages via `<Outlet context>`.
+- `src/algorithms.js` — central registry (`id`, `label`, `path`, `category`, `level`, `available`…) used by the nav and the home page.
+- `src/themes.js` — `THEMES.dark` / `THEMES.light` color tokens.
+- `src/pages/*.jsx` — one self-contained page per algorithm.
 
-1. **Graph definition** (top of file) — hardcoded nodes (A–H) with SVG coordinates, edges, and an adjacency list.
-2. **`buildSteps()`** — runs BFS at startup and returns an array of step objects. Each step captures: `visited`, `queue`, `current`, `neighbor`, `phase`, and a French-language `description`. Phases: `init`, `enqueue`, `dequeue`, `visit`, `enqueue_neighbor`, `skip`, `done`.
-3. **Component** — holds a single `stepIndex` in `useState`. Renders the SVG graph and info panels by reading `steps[stepIndex]`. Keyboard navigation (arrow keys, spacebar) is wired via `useEffect`.
+**Page pattern** (each page in `src/pages/`):
 
-**Styling** — almost entirely inline styles in JSX. `src/index.css` and `src/App.css` exist but contain only global resets/defaults. Node and edge colors are computed by small helper functions (`nodeColor`, `nodeBorder`, `edgeColor`, etc.) that map step phase to color values.
+1. `buildSteps(input)` — runs the algorithm and returns an array of step objects (`phase`, state snapshot, French `description`).
+2. `CODE_LINES` (Python source shown to students) + `PHASE_LINES` mapping each phase to highlighted lines; `PHASE_COLORS` / `PHASE_LABELS` for the phase badge.
+3. Component holds `stepIndex` in `useState`, reads theme with `useOutletContext()`, and wires keyboard navigation (← → Space) in `useEffect`.
 
-**Language** — UI text and algorithm explanations are in French (target audience: French Terminale NSI students).
+**Adding an algorithm:** create the page, add its `<Route>` in `App.jsx`, add its entry in `algorithms.js`, update the README tables.
+
+**Styling** — inline styles in JSX, colors from the theme tokens `T`. `src/index.css` / `src/App.css` only hold global resets.
+
+**Language** — UI text, explanations and Python code are in French (target audience: Première / Terminale NSI students).
+
+## License
+
+MIT — see `LICENSE`.
