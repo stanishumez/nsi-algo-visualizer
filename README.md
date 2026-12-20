@@ -3,7 +3,7 @@
 Visualiseur interactif d'algorithmes pour les élèves de **Première et Terminale NSI**.  
 Chaque algorithme est décomposé pas à pas, avec le code Python synchronisé, des explications en français et un bloc de complexité.
 
-Déployé sur **Cloudflare Pages** — navigation clavier (← → Espace).
+**[Voir le site →](https://nsi-algo-visualizer.stanis-643.workers.dev/)** — déployé sur **Cloudflare Workers**, navigation clavier (← → Espace).
 
 ---
 
@@ -99,7 +99,7 @@ Déployé sur **Cloudflare Pages** — navigation clavier (← → Espace).
 
 - **React 19** + **React Router 7**
 - **Vite 8** (build + HMR)
-- **Cloudflare Pages** — déploiement via `wrangler`
+- **Cloudflare Workers** (fichiers statiques) — déploiement via `wrangler`
 - Styles entièrement en inline JSX — pas de framework CSS
 - Thème clair/sombre automatique (`prefers-color-scheme`)
 
