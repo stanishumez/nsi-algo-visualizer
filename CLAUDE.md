@@ -32,6 +32,8 @@ React 19 + React Router 7 app built with Vite, deployed on Cloudflare via `wrang
 
 **Adding an algorithm:** create the page, add its `<Route>` in `App.jsx`, add its entry in `algorithms.js`, update the README tables.
 
+**One page, two routes:** `HauteurArbre` (hauteur/taille) and `ArbreBinaireRecherche` (recherche/insertion) take a `mode` prop. Their routes must pass a distinct `key`, otherwise React keeps the previous route's state when navigating between them.
+
 **Styling** — inline styles in JSX, colors from the theme tokens `T`. `src/index.css` / `src/App.css` only hold global resets.
 
 **Language** — UI text, explanations and Python code are in French (target audience: Première / Terminale NSI students).

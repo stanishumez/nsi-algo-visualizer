@@ -18,12 +18,17 @@ Chaque algorithme est décomposé pas à pas, avec le code Python synchronisé, 
 | DFS — Parcours en profondeur | Terminale | `/dfs` |
 | Recherche d'un chemin | Terminale | `/recherche-chemin` |
 | Détection d'un cycle | Terminale | `/detection-cycle` |
+| Dijkstra — Plus court chemin pondéré (hors programme strict) | Terminale | `/dijkstra` |
 
 ### Arbres, arbres binaires et ABR
 | Algorithme | Niveau | Route |
 |---|---|---|
 | BFS Arbre — Parcours en largeur | Terminale | `/bfs-arbre` |
 | Hauteur d'un arbre binaire | Terminale | `/hauteur-arbre` |
+| Taille d'un arbre binaire | Terminale | `/taille-arbre` |
+| Parcours préfixe / infixe / suffixe | Terminale | `/parcours-profondeur-arbre` |
+| Recherche dans un ABR | Terminale | `/abr-recherche` |
+| Insertion dans un ABR | Terminale | `/abr-insertion` |
 
 ### Tris
 | Algorithme | Complexité pire cas | Niveau | Route |
@@ -84,10 +89,6 @@ Tout l'algorithmique du programme de Première est couvert.
 
 | Rubrique | Algorithme | Notes |
 |---|---|---|
-| Arbres | Parcours préfixe / infixe / suffixe | Complète le parcours en largeur déjà présent |
-| Arbres | Taille d'un arbre | Demandée avec la hauteur |
-| Arbres binaires de recherche | Recherche d'une clé | Coût logarithmique si l'arbre est équilibré |
-| Arbres binaires de recherche | Insertion d'une clé | |
 | Programmation dynamique | Rendu de monnaie optimal | Contraste avec la version gloutonne |
 | Programmation dynamique | Alignement de séquences | Exemple cité par le programme |
 | Diviser pour régner | Rotation d'une image d'un quart de tour | Exemple cité, coût en mémoire constant |
@@ -98,7 +99,6 @@ Tout l'algorithmique du programme de Première est couvert.
 
 | Algorithme | Notes |
 |---|---|
-| Dijkstra — plus court chemin pondéré | Annoncé « bientôt » dans le menu ; lien avec le routage OSPF |
 | Récursivité — pile d'appels | Factorielle, Fibonacci… |
 | Tri rapide (Quicksort) | Notion de pivot, O(n log n) en moyenne |
 
@@ -135,8 +135,11 @@ src/
     ├── DFS.jsx
     ├── RechercheChemin.jsx
     ├── DetectionCycle.jsx
+    ├── Dijkstra.jsx
     ├── BFSArbre.jsx
-    ├── HauteurArbre.jsx
+    ├── HauteurArbre.jsx      # hauteur et taille (prop mode)
+    ├── ParcoursArbre.jsx
+    ├── ArbreBinaireRecherche.jsx  # recherche et insertion (prop mode)
     ├── TriInsertion.jsx
     ├── TriSelection.jsx
     ├── TriFusion.jsx

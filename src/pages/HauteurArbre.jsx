@@ -5,7 +5,7 @@ const PRESETS = [
   {
     id: "quelconque",
     label: "Quelconque",
-    subtitle: "Asymétrique · hauteur 2",
+    subtitle: "Asymétrique · hauteur 2 · taille 6",
     nodes: {
       A: { val: 5, x: 240, y: 52  },
       B: { val: 3, x: 118, y: 148 },
@@ -27,7 +27,7 @@ const PRESETS = [
   {
     id: "filiforme",
     label: "Filiforme",
-    subtitle: "Dégénéré · hauteur 3",
+    subtitle: "Dégénéré · hauteur 3 · taille 4",
     nodes: {
       A: { val: 2, x: 100, y: 52  },
       B: { val: 5, x: 210, y: 140 },
@@ -45,7 +45,7 @@ const PRESETS = [
   {
     id: "complet",
     label: "Complet",
-    subtitle: "Tous niveaux pleins · hauteur 2",
+    subtitle: "Tous niveaux pleins · hauteur 2 · taille 7",
     nodes: {
       A: { val: 4, x: 240, y: 52  },
       B: { val: 2, x: 118, y: 148 },
@@ -68,7 +68,40 @@ const PRESETS = [
   },
 ];
 
-function buildSteps(preset) {
+// La hauteur et la taille ont la même structure récursive : seuls le cas de base
+// et la façon de combiner les résultats des deux sous-arbres changent.
+const CONFIG = {
+  hauteur: {
+    title: "Hauteur d'un Arbre",
+    noun: "hauteur",
+    base: -1,
+    combine: (g, d) => 1 + Math.max(g, d),
+    formula: (g, d) => `1 + max(${g}, ${d})`,
+    formulaText: "1 + max(gauche, droite)",
+    intro: "L'algorithme hauteur() est récursif. Il descend dans chaque sous-arbre et remonte la hauteur maximale. " +
+      "Convention : hauteur(None) = −1 (arbre vide), hauteur(feuille) = 0.",
+    done: (r) => `La hauteur de l'arbre est ${r}. ` + (r === 0
+      ? "L'arbre ne possède qu'un seul nœud (la racine), sans fils."
+      : `L'arbre possède ${r + 1} niveau${r > 1 ? "x" : ""} (niveaux 0 à ${r}).`),
+    code: "return 1 + max(gauche, droite)",
+  },
+  taille: {
+    title: "Taille d'un Arbre",
+    noun: "taille",
+    base: 0,
+    combine: (g, d) => 1 + g + d,
+    formula: (g, d) => `1 + ${g} + ${d}`,
+    formulaText: "1 + gauche + droite",
+    intro: "L'algorithme taille() est récursif. La taille d'un arbre est son nombre de nœuds : " +
+      "1 (la racine) + la taille du sous-arbre gauche + la taille du sous-arbre droit. Convention : taille(None) = 0.",
+    done: (r) => `La taille de l'arbre est ${r} : il contient ${r} nœud${r > 1 ? "s" : ""}.`,
+    code: "return 1 + gauche + droite",
+  },
+};
+
+const fmtBase = (n) => String(n).replace("-", "−");
+
+function buildSteps(preset, cfg) {
   const { nodes, children, root } = preset;
   const steps = [];
   const returned = {};
@@ -87,8 +120,7 @@ function buildSteps(preset) {
   add({
     phase: "init",
     description:
-      "L'algorithme hauteur() est récursif. Il descend dans chaque sous-arbre et remonte la hauteur maximale. " +
-      "Convention : hauteur(None) = −1 (arbre vide), hauteur(feuille) = 0.",
+      cfg.intro,
   });
 
   function dfs(id) {
@@ -98,21 +130,21 @@ function buildSteps(preset) {
 
     add({
       phase: "call", currentNode: id,
-      description: `Appel hauteur(${n.val}). Le nœud n'est pas None — on examine ses fils gauche et droit.`,
+      description: `Appel ${cfg.noun}(${n.val}). Le nœud n'est pas None — on examine ses fils gauche et droit.`,
     });
 
     let hL;
     if (ch.left) {
       add({
         phase: "recurse_left", currentNode: id,
-        description: `hauteur(${n.val}) : appel récursif sur le fils gauche (valeur ${nodes[ch.left].val}).`,
+        description: `${cfg.noun}(${n.val}) : appel récursif sur le fils gauche (valeur ${nodes[ch.left].val}).`,
       });
       hL = dfs(ch.left);
     } else {
-      hL = -1;
+      hL = cfg.base;
       add({
-        phase: "base_null", side: "left", currentNode: id, hLeft: -1,
-        description: `hauteur(${n.val}) : le fils gauche est absent (None) → hauteur(None) = −1.`,
+        phase: "base_null", side: "left", currentNode: id, hLeft: cfg.base,
+        description: `${cfg.noun}(${n.val}) : le fils gauche est absent (None) → ${cfg.noun}(None) = ${fmtBase(cfg.base)}.`,
       });
     }
 
@@ -120,23 +152,23 @@ function buildSteps(preset) {
     if (ch.right) {
       add({
         phase: "recurse_right", currentNode: id, hLeft: hL,
-        description: `hauteur(${n.val}) : sous-arbre gauche traité (h = ${hL}). Appel récursif sur le fils droit (valeur ${nodes[ch.right].val}).`,
+        description: `${cfg.noun}(${n.val}) : sous-arbre gauche traité (${cfg.noun} = ${hL}). Appel récursif sur le fils droit (valeur ${nodes[ch.right].val}).`,
       });
       hR = dfs(ch.right);
     } else {
-      hR = -1;
+      hR = cfg.base;
       add({
-        phase: "base_null", side: "right", currentNode: id, hLeft: hL, hRight: -1,
-        description: `hauteur(${n.val}) : le fils droit est absent (None) → hauteur(None) = −1.`,
+        phase: "base_null", side: "right", currentNode: id, hLeft: hL, hRight: cfg.base,
+        description: `${cfg.noun}(${n.val}) : le fils droit est absent (None) → ${cfg.noun}(None) = ${fmtBase(cfg.base)}.`,
       });
     }
 
-    const h = 1 + Math.max(hL, hR);
+    const h = cfg.combine(hL, hR);
     returned[id] = h;
 
     add({
       phase: "computed", currentNode: id, hLeft: hL, hRight: hR,
-      description: `hauteur(${n.val}) = 1 + max(${hL}, ${hR}) = 1 + ${Math.max(hL, hR)} = ${h}. On retourne ${h} au nœud appelant.`,
+      description: `${cfg.noun}(${n.val}) = ${cfg.formula(hL, hR)} = ${h}. On retourne ${h} au nœud appelant.`,
     });
 
     callStack.pop();
@@ -147,23 +179,19 @@ function buildSteps(preset) {
 
   add({
     phase: "done",
-    description:
-      `Algorithme terminé ! La hauteur de l'arbre est ${finalH}. ` +
-      (finalH === 0
-        ? "L'arbre ne possède qu'un seul nœud (la racine), sans fils."
-        : `L'arbre possède ${finalH + 1} niveau${finalH > 1 ? "x" : ""} (niveaux 0 à ${finalH}).`),
+    description: `Algorithme terminé ! ${cfg.done(finalH)}`,
   });
 
   return steps;
 }
 
-const CODE_LINES = [
-  "def hauteur(arbre):",
+const codeLines = (cfg) => [
+  `def ${cfg.noun}(arbre):`,
   "    if arbre is None:",
-  "        return -1",
-  "    gauche = hauteur(arbre.gauche)",
-  "    droite = hauteur(arbre.droit)",
-  "    return 1 + max(gauche, droite)",
+  `        return ${cfg.base}`,
+  `    gauche = ${cfg.noun}(arbre.gauche)`,
+  `    droite = ${cfg.noun}(arbre.droit)`,
+  `    ${cfg.code}`,
 ];
 
 const PHASE_LINES = {
@@ -189,23 +217,25 @@ const PHASE_COLORS = {
 const PHASE_LABELS = {
   init:          "Initialisation",
   call:          "Entrée dans la fonction",
-  base_null:     "Cas de base (None → −1)",
+  base_null:     "Cas de base (None)",
   recurse_left:  "Appel récursif gauche",
   recurse_right: "Appel récursif droit",
   computed:      "Calcul et retour",
   done:          "Terminé",
 };
 
-export default function HauteurArbre() {
+export default function HauteurArbre({ mode = "hauteur" }) {
   const { T } = useOutletContext();
+  const cfg = CONFIG[mode];
+  const CODE_LINES = codeLines(cfg);
 
   const [presetIdx, setPresetIdx] = useState(0);
-  const [steps,     setSteps]     = useState(() => buildSteps(PRESETS[0]));
+  const [steps,     setSteps]     = useState(() => buildSteps(PRESETS[0], cfg));
   const [stepIdx,   setStepIdx]   = useState(0);
 
   const selectPreset = (i) => {
     setPresetIdx(i);
-    setSteps(buildSteps(PRESETS[i]));
+    setSteps(buildSteps(PRESETS[i], cfg));
     setStepIdx(0);
   };
 
@@ -285,7 +315,7 @@ export default function HauteurArbre() {
       { label: "arbre",  value: nval,                            color: T.accent },
       { label: "gauche", value: hLeft  !== null ? hLeft  : "?",  color: hLeft  !== null ? "#818cf8" : T.textSecondary },
       { label: "droite", value: hRight !== null ? hRight : "?",  color: hRight !== null ? "#a78bfa" : T.textSecondary },
-      { label: "h",      value: hResult !== undefined ? hResult : "?", color: hResult !== undefined ? "#4ade80" : T.textSecondary },
+      { label: cfg.noun, value: hResult !== undefined ? hResult : "?", color: hResult !== undefined ? "#4ade80" : T.textSecondary },
     ];
   };
 
@@ -296,7 +326,7 @@ export default function HauteurArbre() {
         {/* Titre */}
         <div style={{ textAlign: "center", marginBottom: 20 }}>
           <h1 style={{ fontSize: 26, fontWeight: 700, color: T.h1, margin: "0 0 4px", letterSpacing: 1 }}>
-            Hauteur d'un Arbre
+            {cfg.title}
             <span style={{ color: T.accent, marginLeft: 10, fontSize: 18 }}>Récursif</span>
           </h1>
           <div style={{ fontSize: 11, color: T.textSecondary }}>
@@ -354,7 +384,7 @@ export default function HauteurArbre() {
             <div style={{ marginTop: 16, display: "flex", gap: 14, flexWrap: "wrap" }}>
               {[
                 { fill: "#1e3a5f",   stroke: "#60a5fa",   label: "Nœud en cours de traitement" },
-                { fill: "#14532d44", stroke: "#4ade8066", label: "Hauteur calculée ✓" },
+                { fill: "#14532d44", stroke: "#4ade8066", label: `${cfg.noun[0].toUpperCase()}${cfg.noun.slice(1)} calculée ✓` },
                 { fill: "transparent", stroke: T.cardBorder, label: "Non encore visité" },
               ].map(({ fill, stroke, label }) => (
                 <div key={label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -414,7 +444,7 @@ export default function HauteurArbre() {
                             {isTop ? "▸" : "└─"}
                           </span>
                           <span style={{ fontFamily: "monospace", fontSize: 13, color: isTop ? T.accent : T.textBody, fontWeight: isTop ? 700 : 400 }}>
-                            hauteur({nodes[nid].val})
+                            {cfg.noun}({nodes[nid].val})
                           </span>
                           {isTop && <span style={{ fontSize: 10, color: T.textSecondary }}>← en cours</span>}
                         </div>
@@ -433,9 +463,9 @@ export default function HauteurArbre() {
             <div style={{ fontSize: 10, color: T.textSecondary, letterSpacing: 3, textTransform: "uppercase" }}>Code Python</div>
             <div style={{ fontSize: 11, color: T.textSecondary }}>
               Chaque appel renvoie{" "}
-              <code style={{ color: T.accent, fontSize: 12 }}>1 + max(gauche, droite)</code>
+              <code style={{ color: T.accent, fontSize: 12 }}>{cfg.formulaText}</code>
               , ou{" "}
-              <code style={{ color: T.accent, fontSize: 12 }}>−1</code>
+              <code style={{ color: T.accent, fontSize: 12 }}>{fmtBase(cfg.base)}</code>
               {" "}si l'arbre est vide
             </div>
           </div>
