@@ -45,6 +45,12 @@ Chaque algorithme est décomposé pas à pas, avec le code Python synchronisé, 
 | Recherche d'occurrence | Première | `/occurrence-search` |
 | Calcul de la moyenne | Première | `/moyenne` |
 
+### Traitement de données en tables
+| Algorithme | Niveau | Route |
+|---|---|---|
+| Recherche dans une table (critères and / or / not) | Première | `/table-recherche` |
+| Tri d'une table suivant une colonne (`sorted`, `key`) | Première | `/table-tri` |
+
 ### Recherche dans un tableau
 | Algorithme | Niveau | Route |
 |---|---|---|
@@ -90,17 +96,13 @@ Le tri fusion, autre exemple de « diviser pour régner », est rangé avec les 
 
 ---
 
-## Algorithmes à implémenter
+## Couverture des programmes
 
 D'après les programmes officiels de spécialité NSI.
 
 ### Première
 
-Tout l'algorithmique du programme de Première est couvert.
-
-| Rubrique | Algorithme | Notes |
-|---|---|---|
-| Traitement de données en tables | Recherche dans une table, tri suivant une colonne | Optionnel : le programme autorise une fonction de tri intégrée |
+Tout l'algorithmique du programme de Première est couvert, y compris le traitement de données en tables.
 
 ### Terminale
 
@@ -152,6 +154,7 @@ src/
     ├── ExtremumSearch.jsx
     ├── OccurrenceSearch.jsx
     ├── Moyenne.jsx
+    ├── TableDonnees.jsx      # recherche et tri (prop mode)
     ├── RechercheDichotomique.jsx
     ├── Stack.jsx
     ├── Queue.jsx

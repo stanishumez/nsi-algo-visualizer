@@ -19,7 +19,7 @@ No test suite is configured.
 React 19 + React Router 7 app built with Vite, deployed on Cloudflare via `wrangler` (SPA fallback in `wrangler.jsonc`).
 
 - `src/App.jsx` — route table; every page is nested under `Layout`.
-- `src/Layout.jsx` — nav (dropdowns by category, level filter, mobile menu) and light/dark theme (follows `prefers-color-scheme`). Passes `{ T, dark }` to pages via `<Outlet context>`.
+- `src/Layout.jsx` — nav (one dropdown per short label in `CATEGORY_SHORT`, so several categories can share a menu; level filter; hamburger under `NAV_BREAKPOINT`) and light/dark theme (follows `prefers-color-scheme`). Passes `{ T, dark }` to pages via `<Outlet context>`.
 - `src/algorithms.js` — central registry (`id`, `label`, `path`, `category`, `level`, `available`…) used by the nav and the home page.
 - `src/themes.js` — `THEMES.dark` / `THEMES.light` color tokens.
 - `src/pages/*.jsx` — one self-contained page per algorithm.
@@ -32,7 +32,7 @@ React 19 + React Router 7 app built with Vite, deployed on Cloudflare via `wrang
 
 **Adding an algorithm:** create the page, add its `<Route>` in `App.jsx`, add its entry in `algorithms.js`, update the README tables.
 
-**One page, two routes:** `HauteurArbre` (hauteur/taille) and `ArbreBinaireRecherche` (recherche/insertion) take a `mode` prop. Their routes must pass a distinct `key`, otherwise React keeps the previous route's state when navigating between them.
+**One page, two routes:** `HauteurArbre` (hauteur/taille), `ArbreBinaireRecherche` (recherche/insertion) and `TableDonnees` (recherche/tri) take a `mode` prop. Their routes must pass a distinct `key`, otherwise React keeps the previous route's state when navigating between them.
 
 **Styling** — inline styles in JSX, colors from the theme tokens `T`. `src/index.css` / `src/App.css` only hold global resets.
 

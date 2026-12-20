@@ -7,6 +7,7 @@ const CATEGORY_SHORT = {
   "Parcours de graphes":              "Graphes",
   "Structures de données":            "Structures",
   "Parcours séquentiel d'un tableau": "Tableaux",
+  "Traitement de données en tables":  "Tableaux",
   "Tris":                             "Tris",
   "Algorithmes gloutons":             "Gloutons",
   "Intelligence artificielle":        "IA",
@@ -20,14 +21,18 @@ const CATEGORY_SHORT = {
 // Largeur sous laquelle les menus par catégorie ne tiennent plus sur une ligne
 const NAV_BREAKPOINT = 1180;
 
+// Regroupe par libellé de menu : plusieurs catégories peuvent partager un même menu
 function groupByCategory(algorithms) {
   const map = new Map();
   for (const algo of algorithms) {
-    if (!map.has(algo.category)) map.set(algo.category, []);
-    map.get(algo.category).push(algo);
+    const menu = CATEGORY_SHORT[algo.category] ?? algo.category;
+    if (!map.has(menu)) map.set(menu, []);
+    map.get(menu).push(algo);
   }
   return map;
 }
+
+const fullCategories = (algos) => [...new Set(algos.map(a => a.category))].join(" · ");
 
 export default function Layout() {
   const [dark, setDark] = useState(
@@ -145,7 +150,7 @@ export default function Layout() {
                       color: isActive ? T.accent : T.textPrimary,
                       transition: "background 0.15s, color 0.15s",
                     }}>
-                      {CATEGORY_SHORT[cat] ?? cat}
+                      {cat}
                       <span style={{
                         fontSize: 9,
                         opacity: 0.7,
@@ -183,7 +188,7 @@ export default function Layout() {
                             color: T.textSecondary,
                             borderBottom: `1px solid ${T.cardBorder}`,
                           }}>
-                            {cat}
+                            {fullCategories(algos)}
                           </div>
 
                           {/* Liens */}
@@ -263,7 +268,7 @@ export default function Layout() {
                 color: T.textSecondary,
                 borderBottom: `1px solid ${T.cardBorder}`,
               }}>
-                {cat}
+                {fullCategories(algos)}
               </div>
 
               {/* Liens */}
